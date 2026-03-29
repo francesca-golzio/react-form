@@ -10,6 +10,11 @@ function App() {
     setPosts([...posts, newPost]);
   }
 
+  function deletePost(post) {
+    const updatedPosts = posts.filter(item => item !== post);
+    setPosts(updatedPosts)
+  }
+
   return (
     <>
       <form onSubmit={addPost}>
@@ -27,7 +32,9 @@ function App() {
       <ul>
         {posts.map((post) => {
           return (
-            <li key={post}>{post}</li>
+            <li key={post}>
+              <span>{post} </span>
+              <button onClick={() => deletePost(post)}>🗑️</button></li>
           )
         })}
       </ul>
